@@ -1,11 +1,15 @@
 package com.timeea.CafeCluj.cafe;
 
 import jakarta.persistence.*;
+import java.util.Set;
 
 import java.math.BigDecimal;
+import java.util.HashSet;
 
 @Entity
 @Table(name = "cafes")
+
+
 
 public class Cafe {
     @Id
@@ -24,6 +28,14 @@ public class Cafe {
     private BigDecimal lattePrice;
     @Column(nullable = false, length = 1000)
     private String description;
+
+    @ManyToMany
+    @JoinTable(
+            name = "cafe_tags",
+            joinColumns = @JoinColumn(name = "cafe_id"),
+            inverseJoinColumns = @JoinColumn(name = "tag_id")
+    )
+    private Set<Tag> tags = new HashSet<>();
 
     protected Cafe() {}
 
@@ -65,5 +77,9 @@ public class Cafe {
 
     public String getDescription() {
         return description;
+    }
+
+    public Set<Tag> getTags() {
+        return tags;
     }
 }
