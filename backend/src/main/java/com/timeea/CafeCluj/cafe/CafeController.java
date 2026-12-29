@@ -23,4 +23,9 @@ public class CafeController {
                                @RequestParam(required = false) List<String> tags){
         return cafeService.findCafes(wifi, sockets, maxPrice, minQuietness, tags);
     }
+
+    @GetMapping("/{id}")
+    public Cafe getCafe(@PathVariable Long id) {
+        return cafeService.findCafe(id);
+    }
 }

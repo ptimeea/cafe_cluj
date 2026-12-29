@@ -1,7 +1,9 @@
 package com.timeea.CafeCluj.cafe;
 
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -41,4 +43,11 @@ public class CafeService {
 
         return cafeRepository.findAll(spec);
     }
+
+    public Cafe findCafe(Long id) {
+        return cafeRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cafe not found"));
+    }
+
+
 }
